@@ -286,7 +286,7 @@ If you use `srcset` with modern formats, the preload tag supports `imagesrcset` 
 
 > NOTE: The preload doesn't know which `<source>` the browser picks in the `<picture>` tag. A browser that picks another image format (e.g. `JPEG XL`) downloads two images, the preloaded one and the one from the `<picture>` tag. Preload the image format that most of your users load, or use a [CDN Image Service](#use-a-cdn-image-service) that serves the best image format from a single URL.
 
-> The [preload demo](demos/preload-picture) lists the images that the browser requests in four cases: the preload of `AVIF` and of `JPEG XL`, with and without the `type` attribute. To run it, serve the folder with a local web server, e.g. `python3 -m http.server`.
+> The [preload demo](https://nucliweb.github.io/image-element/demos/preload-picture/) lists the images that the browser requests in four cases: the preload of `AVIF` and of `JPEG XL`, with and without the `type` attribute. The code of the demo is in the [`demos/preload-picture`](demos/preload-picture) folder.
 
 > See [Optimize when the resource is discovered](https://web.dev/optimize-lcp/#optimize-when-the-resource-is-discovered) for more details.
 
