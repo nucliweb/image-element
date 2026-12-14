@@ -67,7 +67,7 @@ When the image has a fixed layout width (e.g. a logo or an avatar), we can use `
 
 > Usually, the next-gen image formats like [`WebP`](https://developers.google.com/speed/webp), [`AVIF`](https://aomediacodec.github.io/av1-avif/) or [`JPEG XL`](https://jpeg.org/jpegxl/), can optimize image weight while maintaining good image quality.
 
-> [`JPEG XL`](https://jpeg.org/jpegxl/) offers the best compression of all modern formats, but its support is not the same in all browsers. See [Can I use](https://caniuse.com/jpegxl) for the current support. Including it as the first `<source>` is safe: browsers that don't support it will simply fall through to the next format.
+> [`JPEG XL`](https://jpeg.org/jpegxl/) is one of the image formats with the best compression, but its support is not the same in all browsers. See [Can I use](https://caniuse.com/jpegxl) for the current support. Including it as the first `<source>` is safe: browsers that don't support it will simply fall through to the next format.
 
 With the HTML tag `<picture>` we can specify the `type` in the `<source>` tag. The type is the image format, and we can use it to serve modern image formats. The browser will use the first image format that it supports.
 
@@ -83,7 +83,7 @@ With the HTML tag `<picture>` we can specify the `type` in the `<source>` tag. T
 
 ```html
 <picture>
-  <!-- JPEG XL: best compression, browsers without support skip it -->
+  <!-- JPEG XL: browsers without support skip it -->
   <source type="image/jxl" srcset="image.jxl">
   <source type="image/avif" srcset="image.avif">
   <source type="image/webp" srcset="image.webp">
@@ -118,7 +118,7 @@ We can combine both approaches to serve modern image formats and responsive imag
 
 ```html
 <picture>
-  <!-- JPEG XL: best compression, browsers without support skip it -->
+  <!-- JPEG XL: browsers without support skip it -->
   <source
     sizes="(min-width: 1200px) 1200px,
            (min-width: 600px) 600px,
@@ -166,7 +166,7 @@ We can use several attributes to improve the Web Performance, aka **user experie
 
 ```html
 <picture>
-  <!-- JPEG XL: best compression, browsers without support skip it -->
+  <!-- JPEG XL: browsers without support skip it -->
   <source
     sizes="(min-width: 1200px) 1200px,
            (min-width: 600px) 600px,
@@ -216,7 +216,7 @@ The previous code covers the scenario for all images outside of the viewport. Us
 
 ```html
 <picture>
-  <!-- JPEG XL: best compression, browsers without support skip it -->
+  <!-- JPEG XL: browsers without support skip it -->
   <source
     sizes="(min-width: 1200px) 1200px,
            (min-width: 600px) 600px,
