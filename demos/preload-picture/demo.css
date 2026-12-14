@@ -99,6 +99,15 @@ th {
   font-size: 1.125rem;
 }
 
+/* Six lines of code in every case, so the images of two cases side by side are aligned. */
+.case pre {
+  min-height: calc(6 * 1.3125rem + 1.5rem + 2px);
+}
+
+.report table {
+  white-space: nowrap;
+}
+
 .report {
   margin-top: 1rem;
   padding: 0.75rem;
@@ -139,7 +148,7 @@ th {
 
 .report--wasted .report__title,
 .wasted,
-.is-unused td:last-child {
+.is-unused td:nth-child(2) {
   color: var(--wasted);
 }
 
@@ -151,7 +160,7 @@ th {
 .used,
 .wasted,
 .skipped,
-.is-unused td:last-child {
+.is-unused td:nth-child(2) {
   font-weight: 700;
 }
 
@@ -163,9 +172,26 @@ th {
   gap: 1rem;
 }
 
+.case-frame {
+  container-type: inline-size;
+}
+
+/*
+ * The height of each iframe is reserved before its page loads, so nothing moves when it does:
+ * the height of the image (16:9, minus the padding of the page and the border of the iframe)
+ * plus the height of the rest of the page.
+ */
 .cases iframe {
+  display: block;
   width: 100%;
-  height: 40rem;
+  height: calc((100cqi - 2rem - 2px) * 0.5625 + 33rem);
   border: 1px solid var(--border);
   border-radius: 8px;
+}
+
+/* In a narrow iframe the texts of the page take more lines. */
+@container (max-width: 20rem) {
+  .cases iframe {
+    height: calc((100cqi - 2rem - 2px) * 0.5625 + 36rem);
+  }
 }

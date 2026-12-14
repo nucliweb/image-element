@@ -14,7 +14,12 @@
 </head>
 <body class="case">
   <h1>Preload <code>JPEG XL</code> with <code>type</code></h1>
-  <pre id="preload-code"></pre>
+  <pre>&lt;link
+  rel="preload"
+  as="image"
+  href="images/image.jxl"
+  type="image/jxl"
+  fetchpriority="high"&gt;</pre>
   <picture>
     <source type="image/jxl" srcset="images/image.jxl">
     <source type="image/avif" srcset="images/image.avif">

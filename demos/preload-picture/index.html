@@ -14,10 +14,10 @@
 
     <h2>The four cases in this browser</h2>
     <div class="cases">
-      <iframe src="avif-without-type.html" title="Preload AVIF without type"></iframe>
-      <iframe src="avif-with-type.html" title="Preload AVIF with type"></iframe>
-      <iframe src="jxl-without-type.html" title="Preload JPEG XL without type"></iframe>
-      <iframe src="jxl-with-type.html" title="Preload JPEG XL with type"></iframe>
+      <div class="case-frame"><iframe src="avif-without-type.html" title="Preload AVIF without type"></iframe></div>
+      <div class="case-frame"><iframe src="avif-with-type.html" title="Preload AVIF with type"></iframe></div>
+      <div class="case-frame"><iframe src="jxl-without-type.html" title="Preload JPEG XL without type"></iframe></div>
+      <div class="case-frame"><iframe src="jxl-with-type.html" title="Preload JPEG XL with type"></iframe></div>
     </div>
 
     <h2>What to expect in each browser</h2>
@@ -69,19 +69,5 @@
     </ul>
   </main>
 
-  <script>
-    // Each iframe takes the height of its document, so the cases have no inner scroll.
-    for (const frame of document.querySelectorAll('.cases iframe')) {
-      const fit = () => {
-        const { body } = frame.contentDocument;
-        const border = frame.offsetHeight - frame.clientHeight;
-        new ResizeObserver(() => {
-          frame.style.height = `${Math.ceil(body.getBoundingClientRect().height) + border}px`;
-        }).observe(body);
-      };
-      if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.body.children.length) fit();
-      else frame.addEventListener('load', fit);
-    }
-  </script>
 </body>
 </html>

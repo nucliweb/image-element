@@ -14,11 +14,6 @@ function imageRequests() {
   return [...byUrl.values()];
 }
 
-function preloadMarkup(link) {
-  const attributes = [...link.attributes].map(({ name, value }) => `  ${name}="${value}"`);
-  return `<link\n${attributes.join('\n')}>`;
-}
-
 function verdictOf({ preloadFormat, loadedFormat, requests, unused, hasType }) {
   const preloadRequested = requests.some((entry) => formatOf(entry.name) === preloadFormat);
 
@@ -27,7 +22,7 @@ function verdictOf({ preloadFormat, loadedFormat, requests, unused, hasType }) {
     return {
       status: 'wasted',
       title: 'Preload wasted',
-      text: `The browser preloads ${preloadFormat}, but the <picture> tag loads ${loadedFormat}. ${requests.length} image requests, ${unusedSize} not used.`,
+      text: `The <picture> tag loads ${loadedFormat}, not the preloaded ${preloadFormat}. ${requests.length} image requests, ${unusedSize} not used.`,
     };
   }
   if (preloadRequested) {
@@ -41,8 +36,8 @@ function verdictOf({ preloadFormat, loadedFormat, requests, unused, hasType }) {
     status: 'skipped',
     title: 'Preload skipped',
     text: hasType
-      ? `The browser doesn't support ${preloadFormat}, so the type attribute makes it skip the preload. 1 image request, without the early start of the preload.`
-      : 'The browser skips the preload. 1 image request, without the early start of the preload.',
+      ? `The type attribute makes the browser skip the preload of ${preloadFormat}, a format that it doesn't support. 1 image request.`
+      : 'The browser skips the preload. 1 image request.',
   };
 }
 
@@ -56,7 +51,7 @@ function element(tag, text, className) {
 function requestsTable(requests, loadedUrl) {
   const table = element('table');
   const head = table.createTHead().insertRow();
-  for (const label of ['Image', 'Size', 'Requested by', 'Result']) {
+  for (const label of ['Image', 'Result', 'Size', 'Initiator']) {
     head.append(element('th', label));
   }
   const body = table.createTBody();
@@ -67,12 +62,14 @@ function requestsTable(requests, loadedUrl) {
     row.className = used ? 'is-used' : 'is-unused';
     row.append(
       element('td', fileName(entry.name)),
-      element('td', fromCache(entry) ? `${size} (from cache)` : size),
+      element('td', used ? 'Used' : 'Not used'),
+      element('td', fromCache(entry) ? `${size} (cache)` : size),
       element('td', `<${entry.initiatorType}>`),
-      element('td', used ? 'Shown in the page' : 'Not used'),
     );
   }
-  return table;
+  const scroll = element('div', undefined, 'table-scroll');
+  scroll.append(table);
+  return scroll;
 }
 
 function report() {
@@ -98,10 +95,6 @@ function report() {
     requestsTable(requests, image.currentSrc),
   );
 }
-
-document.querySelector('#preload-code').textContent = preloadMarkup(
-  document.querySelector('link[rel="preload"]'),
-);
 
 // The entries of the Resource Timing API are complete after the load event.
 window.addEventListener('load', () => setTimeout(report, 300));
