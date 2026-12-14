@@ -206,7 +206,7 @@ We can use several attributes to improve the Web Performance, aka **user experie
 </picture>
 ```
 
-> In the above code, we have a better code for all the images below the fold (outside the viewport) and the browser does not load these images (according to the [threshold](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/frame/settings.json5#L936-L968))
+> In the above code, we have a better code for all the images below the fold (outside the viewport) and the browser does not load these images (according to the [threshold](https://github.com/chromium/chromium/blob/c526be98f0cb73a9b433cb0f3b20b397bed5885b/third_party/blink/renderer/core/frame/settings.json5#L1129-L1161))
 
 > NOTE: Don't use `loading="lazy"` for the images that are visible in the first viewport, because the browser delays the load and the user sees them later.
 
