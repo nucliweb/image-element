@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preload AVIF without type</title>
+  <link
+    rel="preload"
+    as="image"
+    href="images/image.avif"
+    fetchpriority="high">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body class="case">
+  <h1>Preload <code>AVIF</code> without <code>type</code></h1>
+  <pre id="preload-code"></pre>
+  <picture>
+    <source type="image/jxl" srcset="images/image.jxl">
+    <source type="image/avif" srcset="images/image.avif">
+    <source type="image/webp" srcset="images/image.webp">
+    <!-- The <img> tag is a fallback image (required in the <picture> tag) -->
+    <img
+      fetchpriority="high"
+      src="images/image.jpg"
+      height="450"
+      width="800"
+      alt="Image tips by Addy Osmani, with a label that shows the image format of the loaded file">
+  </picture>
+  <div id="report" class="report" aria-live="polite">Measuring the image requests…</div>
+  <script src="report.js"></script>
+</body>
+</html>

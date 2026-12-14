@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preload the LCP image with the picture tag</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main>
+    <h1>Preload the LCP image with the <code>&lt;picture&gt;</code> tag</h1>
+    <p>A <code>&lt;link rel="preload"&gt;</code> tag preloads one image format, and the <code>&lt;picture&gt;</code> tag loads the first image format that the browser supports. When they are not the same image, the browser downloads two images.</p>
+    <p>The four cases below have the same <code>&lt;picture&gt;</code> tag, with the sources in this order: <code>JPEG XL</code>, <code>AVIF</code>, <code>WebP</code> and <code>JPEG</code>. Only the preload changes. Each case reads the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Resource_timing">Resource Timing API</a> to list the images that the browser requests, and each image has a label with its format. The four cases load the same files, so the browser can serve some of them from its cache.</p>
+
+    <h2>The four cases in this browser</h2>
+    <div class="cases">
+      <iframe src="avif-without-type.html" title="Preload AVIF without type"></iframe>
+      <iframe src="avif-with-type.html" title="Preload AVIF with type"></iframe>
+      <iframe src="jxl-without-type.html" title="Preload JPEG XL without type"></iframe>
+      <iframe src="jxl-with-type.html" title="Preload JPEG XL with type"></iframe>
+    </div>
+
+    <h2>What to expect in each browser</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Preload</th>
+            <th>Browser without <code>JPEG XL</code> support<br>(the <code>&lt;picture&gt;</code> tag loads <code>AVIF</code>)</th>
+            <th>Browser with <code>JPEG XL</code> support<br>(the <code>&lt;picture&gt;</code> tag loads <code>JPEG XL</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>AVIF</code> without <code>type</code></td>
+            <td><span class="used">Used</span>, 1 image request</td>
+            <td><span class="wasted">Wasted</span>, 2 image requests</td>
+          </tr>
+          <tr>
+            <td><code>AVIF</code> with <code>type</code></td>
+            <td><span class="used">Used</span>, 1 image request</td>
+            <td><span class="wasted">Wasted</span>, 2 image requests</td>
+          </tr>
+          <tr>
+            <td><code>JPEG XL</code> without <code>type</code></td>
+            <td><span class="wasted">Wasted</span>, 2 image requests</td>
+            <td><span class="used">Used</span>, 1 image request</td>
+          </tr>
+          <tr>
+            <td><code>JPEG XL</code> with <code>type</code></td>
+            <td><span class="skipped">Skipped</span>, 1 image request</td>
+            <td><span class="used">Used</span>, 1 image request</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What the cases show</h2>
+    <p>The <code>type</code> attribute makes the browser skip the preload of an image format that it doesn't support. Without it, the browser downloads an image that it can't use.</p>
+    <p>The <code>type</code> attribute doesn't make the preload follow the choice of the <code>&lt;picture&gt;</code> tag. A browser that supports the preloaded image format and a format listed before it in the <code>&lt;picture&gt;</code> tag downloads both images.</p>
+
+    <h2>Check it in DevTools</h2>
+    <p>Open one case in its own tab, open the Network panel with the cache disabled, filter by images and reload the page. A wasted preload is also reported in the Console panel with a warning that says the resource was preloaded but not used.</p>
+    <ul>
+      <li><a href="avif-without-type.html">Preload <code>AVIF</code> without <code>type</code></a></li>
+      <li><a href="avif-with-type.html">Preload <code>AVIF</code> with <code>type</code></a></li>
+      <li><a href="jxl-without-type.html">Preload <code>JPEG XL</code> without <code>type</code></a></li>
+      <li><a href="jxl-with-type.html">Preload <code>JPEG XL</code> with <code>type</code></a></li>
+    </ul>
+  </main>
+
+  <script>
+    // Each iframe takes the height of its document, so the cases have no inner scroll.
+    for (const frame of document.querySelectorAll('.cases iframe')) {
+      const fit = () => {
+        const { body } = frame.contentDocument;
+        const border = frame.offsetHeight - frame.clientHeight;
+        new ResizeObserver(() => {
+          frame.style.height = `${Math.ceil(body.getBoundingClientRect().height) + border}px`;
+        }).observe(body);
+      };
+      if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.body.children.length) fit();
+      else frame.addEventListener('load', fit);
+    }
+  </script>
+</body>
+</html>
